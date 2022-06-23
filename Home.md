@@ -4,7 +4,7 @@ Welcome to the dietgrail-scraping wiki!
 
 The original way to use ```C#``` in Microsoft Visual Studio is not worked to scrape website [DietGrail GI and GL of Foods](http://dietgrail.com/gid/) website.
 
-It needs to try another way to create it
+It needs to try another way to create it.
 
 # Methodology
 
@@ -41,7 +41,7 @@ It should have a delay between 2 web pages to wait for the browser to load the w
 
 # Notes
 
-- Until 2022/Jun/23, Mermaid is not supported in GitHub Wiki
+- Until 2022/Jun/23, Mermaid is not supported in GitHub Wiki.
 
 # References
 - [Creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
