@@ -2,7 +2,7 @@ Welcome to the dietgrail-scraping wiki!
 
 # Introduction
 
-The original way to use C# in Microsoft Visual Studio is not worked to scrape website [DietGrail GI and GL of Foods](http://dietgrail.com/gid/) website.
+The original way to use ```C#``` in Microsoft Visual Studio is not worked to scrape website [DietGrail GI and GL of Foods](http://dietgrail.com/gid/) website.
 
 It needs to try another way to create it
 
