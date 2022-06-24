@@ -8,6 +8,8 @@ It needs to try another way to create it.
 
 # Methodology
 
+## Libraries
+
 ```mermaid
 flowchart LR
     A[1. Requests] --> B[2. Scrapy] --> C[3. Cheerio.js] --> D[4. Selenium]
@@ -38,6 +40,88 @@ flowchart LR
 ```
 
 It should have a delay between 2 web pages to wait for the browser to load the website.
+
+## Output data
+
+```mermaid
+flowchart LR
+    A[Download web pages] --> B[Process data] --> C[Save to csv files]
+```
+
+Contents from ```html``` pages were processed by Python Beautiful Soup library and saved to a ```csv``` file using Pandas library.
+
+## Offline Processing
+
+```mermaid
+flowchart LR
+    A[Download web pages starting from any table] --> D[Save to html files] --> B[Process data] --> C[Save to csv files]
+```
+
+Because there are hundred of pages need to be downloaded and the server returns ```Server Error in / Application.``` after about 50 to 100 pages, it needs to find a way to solve this.
+
+Firstly, automatically downloading from any table is supported. The Python script will automatically calculate which number to be clicked such as `21`, `41`, ...
+
+Secondly, to save the server bandwidth, web pages will be saved offline and processed later. There is an option to process web pages only without download!!!
+
+With offline pages, they could be used to verify the downloaded content.
+
+To save the webpage, ```PyAutoGui``` library is used since the ```Ctrl + S``` shortcut key can't be used in ```Selenium```
+
+In addition, another delay was added between each 50 web pages downloading.
+
+## Parameter file
+
+To make the Python script easier to use. A parameter file shoud be used.
+
+The content of parameter file ```setting_scrape.txt``` is
+
+```
+# Set timeout for webpage
+WEBPAGE_TIMEOUT    = 15
+WEBPAGE_LOAD       = 2.7
+
+# Set number of pages to pause (page unit) and pause time (second unit)
+WEBPAGE_PAUSE      = 10
+WEBPAGE_PAUSE_TIME = 90
+
+# Set chart scraping option
+# 0: OFF, 1: ON
+WEBPAGE_CHART_ON   = 0
+
+# Process offline webpages
+# 0: OFF, 1: ON
+WEBPAGE_OFFLINE_PARSE = 0
+
+# Last page is 219
+GI_START_PAGE   =   1
+GI_STOP_PAGE    =   4
+GI_LAST_PAGE    = 219
+
+GI_ROW_NUM      = 14
+GI_COL_NUM      = 4
+
+GI_ROW_NUM_LAST = 3
+```
+
+# Flow
+
+```mermaid
+flowchart TD
+    A[Parsing parameter file] --> B{Offline web pages process?}
+    B -->|Yes| C[Remove offline html folders]
+    C --> D[Check START page] --> E[Check STOP page] --> F[Check LAST page] --> G[Check CHART ENABLE setting] --> H[Download webpages]
+    H --> I[Offline procesing]
+    B ---->|No| I[Offline procesing]
+    I --> J[Save to csv file]
+```
+
+Here is the full flow of Python script file. It assists to explain flow that used in the Python script.
+
+# To be Improved
+
+- Food category is not crawled
+- Protein, carb, fab percentage numbers in chart image are not text
+- The mechanism to resume after server is error is not automatic. It could be better by checking the last good web pages and run by checking from ```csv``` or a database!!!
 
 # Notes
 
