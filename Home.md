@@ -107,17 +107,25 @@ GI_ROW_NUM_LAST = 3
 
 ```mermaid
 flowchart TD
-    A[Parsing parameter file] --> B{Offline web pages process?}
-    B -->|Yes| C[Remove offline html folders]
-    C --> D[Check START page] --> E[Check STOP page] --> F[Check LAST page] --> G[Check CHART ENABLE setting] --> H[Download webpages]
-    H --> I[Offline procesing]
-    B ---->|No| I[Offline procesing]
-    I --> J[Save to csv file]
+    S1((START)) --> A[Parsing parameter file]
+    A  --> B1{Check OFFLINE web pages setting?}
+    B1 --> |Yes| C1[Remove offline html folders]
+    C1 --> C2{START page > 1}
+    C2 --> |Yes| D1[Click ... to go to START page]
+    D1 --> E1[LOOP through START page to STOP page]
+    C2 --> |No| E1
+    E1 --> E2[Check LAST page] --> E3[Check CHART ENABLE setting] --> E4[DELAY between each web pages] --> E5[DELAY between each 50 web pages]
+    E5 --> E6[SAVE web pages] --> F1[OFFLINE processing]
+    B1 --> |No| F1
+    F1 --> F2[LOOP through START page to STOP page]
+    F2 --> F3[Check LAST page] --> F4[Check CHART ENABLE setting] --> F5[Parsing data]
+    F5 --> G1[Save to csv file]
+    G1 --> Z1((END))
 ```
 
 Here is the full flow of Python script file. It assists to explain flow that used in the Python script.
 
-# To be Improved
+# Limitations
 
 - Food category is not crawled
 - Protein, carb, fab percentage numbers in chart image are not text
